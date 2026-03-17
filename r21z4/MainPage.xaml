@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="r21z4.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Entry x:Name="Name"
+                Placeholder="Imie"
+                MaxLength="100"/>
+            <Entry x:Name="Email"
+                Placeholder="Email"
+                Keyboard="Email"/>
+            <VerticalStackLayout>
+                <Label Text="Temat"/>
+                <Picker x:Name="PickerTemat" SelectedIndexChanged="PickerTematVoid">
+                    <Picker.Items>
+                        <x:String>Reklamacja</x:String>
+                        <x:String>Podziękowanie</x:String>
+                        <x:String>Pytanie</x:String>
+                        <x:String>Inne</x:String>
+                    </Picker.Items>
+                </Picker>
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Text="Wiadomosc"/>
+                <Editor 
+                    Placeholder="Wiadomosc"
+                    AutoSize="TextChanges"
+                    MaxLength="1000"/>
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Text="Priorytet"/>
+                <Picker x:Name="PickerStan">
+                    <Picker.Items>
+                        <x:String>Niski</x:String>
+                        <x:String>Sredni</x:String>
+                        <x:String>Wysoki</x:String>
+                    </Picker.Items>
+                </Picker>
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Text="Wyslij mi kopie wiadomosci na email"/>
+                <CheckBox x:Name="BoxCk"/>
+            </VerticalStackLayout>
+            <Button
+                x:Name="Btn"
+                Text="Wyslij"
+                Clicked="OnBtnClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
